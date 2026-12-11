@@ -2,6 +2,7 @@ import { Scene, stateAt } from './iso.js';
 import { LANGS, setLang, t, lang, loadLang, known } from './i18n.js';
 import { ui, brand, subject } from './icons.js';
 import * as hairline from './vendor/hairline.js';
+import { inject } from './vendor/analytics.js';
 
 const $ = s => document.querySelector(s), main = $('#main');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -209,6 +210,10 @@ addEventListener('hashchange', route);
 
 const th = store.get('theme'); if (th) document.documentElement.dataset.theme = th;
 setLang(store.get('lang') || navigator.languages?.map(l => /^zh-(TW|HK|Hant)/.test(l) ? 'zh-Hant' : l.split('-')[0]).find(l => LANGS.some(x => x[0] === l)) || 'en');
+
+// Initialize Vercel Analytics
+inject();
+
 try {
   cat = await get('catalog'); flat = cat.flatMap(s => lessonsOf(s).map(l => ({ ...l, sub: s })));
   if (lang() === 'en') route(); else changeLang(lang());
