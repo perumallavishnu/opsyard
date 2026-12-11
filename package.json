@@ -9,5 +9,8 @@
   "start": "node server.js",
   "test": "node test.js",
   "build": "node build.js"
+ },
+ "dependencies": {
+  "@vercel/analytics": "^2.0.1"
  }
 }
